@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>スマホ時間、もし副業に回したら？</title>
+<meta name="theme-color" content="#0b1020" />
+<style>
+    :root{
+      --bg0:#060913;
+      --bg1:#0a1226;
+      --card: rgba(255,255,255,.08);
+      --card2: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.14);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --good:#54f0c1;
+      --warn:#ffd166;
+      --bad:#ff5c7a;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --r: 18px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Segoe UI", Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(84,240,193,.22), transparent 60%),
+        radial-gradient(1000px 520px at 85% 20%, rgba(255,92,122,.18), transparent 60%),
+        radial-gradient(900px 520px at 60% 95%, rgba(99,134,255,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+      padding-bottom: calc(42px + env(safe-area-inset-bottom));
+    }
+
+    .top{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      margin: 8px 2px 14px;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+    }
+    .logo{
+      width:40px; height:40px; border-radius:14px;
+      background: linear-gradient(135deg, rgba(84,240,193,.95), rgba(99,134,255,.95));
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 50%);
+      transform: rotate(18deg);
+    }
+    .titlebox .t1{ font-weight:800; letter-spacing:.02em; }
+    .titlebox .t2{ color:var(--muted); font-size:12px; margin-top:2px; }
+
+    .pill{
+      font-size:12px;
+      color: rgba(234,240,255,.85);
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      padding: 8px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.06));
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card .inner{ padding: 16px; }
+    .hero{
+      padding: 16px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(600px 260px at 20% 0%, rgba(84,240,193,.18), transparent 60%),
+        radial-gradient(560px 260px at 85% 10%, rgba(255,92,122,.16), transparent 60%),
+        radial-gradient(520px 260px at 50% 120%, rgba(99,134,255,.14), transparent 60%);
+    }
+    .hero h1{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing:.01em;
+    }
+    .hero p{ margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height:1.55; }
+
+    .kpis{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 520px){
+      .kpis{ grid-template-columns: 1fr; }
+    }
+    .kpi{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .kpi .label{ font-size:12px; color: var(--muted); }
+    .kpi .value{
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing:.01em;
+    }
+    .kpi .sub{ margin-top: 4px; font-size: 12px; color: rgba(234,240,255,.78); }
+
+    .bar{
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.12);
+      overflow:hidden;
+      margin-top: 10px;
+    }
+    .bar > i{
+      display:block;
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(84,240,193,.95), rgba(255,209,102,.95), rgba(255,92,122,.95));
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+
+    .sectionTitle{
+      display:flex; align-items:center; justify-content:space-between;
+      margin: 14px 0 10px;
+      padding: 0 2px;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.02em;
+    }
+    .sectionTitle .hint{ font-size:12px; color: var(--muted); }
+
+    .row{ display:grid; grid-template-columns: 1fr; gap: 10px; }
+    .field{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.16);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .field .head{
+      display:flex; justify-content:space-between; align-items:baseline;
+      gap: 10px;
+    }
+    .field .name{ font-size: 13px; font-weight: 700; }
+    .field .val{ font-size: 12px; color: rgba(234,240,255,.8); }
+    input[type="range"]{ width:100%; margin-top: 10px; }
+    .mini{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .mini .chip{
+      font-size:12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: rgba(234,240,255,.9);
+      cursor:pointer;
+      user-select:none;
+    }
+    .mini .chip.active{
+      border-color: rgba(84,240,193,.55);
+      box-shadow: 0 0 0 3px rgba(84,240,193,.12);
+    }
+
+    .tips{
+      display:grid;
+      gap: 10px;
+    }
+    .tip{
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.14);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .tip .ttl{ font-size:13px; font-weight: 800; }
+    .tip .txt{ margin-top:6px; font-size: 12px; line-height:1.6; color: rgba(234,240,255,.82); }
+
+    .btnRow{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px; }
+    button{
+      appearance:none; border:none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing:.01em;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      cursor:pointer;
+    }
+    button.primary{
+      background: linear-gradient(135deg, rgba(84,240,193,.95), rgba(99,134,255,.95));
+      border-color: rgba(255,255,255,.16);
+    }
+    button:active{ transform: translateY(1px); }
+
+    .footer{
+      margin-top: 14px;
+      color: rgba(234,240,255,.6);
+      font-size: 11px;
+      line-height: 1.6;
+      padding: 0 6px;
+    }
+
+    .small{
+      font-size: 11px;
+      color: rgba(234,240,255,.62);
+    }
+  </style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="titlebox">
+        <div class="t1">スマホ時間、もし副業に回したら？</div>
+        <div class="t2">“時間”を“収入の芽”に変える</div>
+      </div>
+    </div>
+    <div class="pill" id="todayPill">—</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="hero">
+        <h1>あなたのスマホ時間、価値に変えられる</h1>
+        <p>スマホ時間の一部を副業に置き換えた場合の、月/年のインパクトを試算します。</p>
+        <div class="kpis">
+          <div class="kpi">
+            <div class="label" id="k1label">—</div>
+            <div class="value" id="k1">—</div>
+            <div class="sub" id="k1sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="label" id="k2label">—</div>
+            <div class="value" id="k2">—</div>
+            <div class="sub" id="k2sub">—</div>
+          </div>
+        </div>
+      </div>
+      <div class="inner">
+        <div class="sectionTitle">
+          <h2>続くコツ</h2>
+          <div class="hint">小さく始める</div>
+        </div>
+        <div class="tips" id="tips"></div>
+        <div class="btnRow">
+          <button class="primary" id="copyBtn">結果をコピー</button>
+          <button id="resetBtn">初期値に戻す</button>
+        </div>
+        <div class="footer">※ 収入は目安です。実際はスキルや市場で変動します。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="inner">
+        <div class="sectionTitle">
+          <h2>入力</h2>
+          <div class="hint">カンタン入力</div>
+        </div>
+        
+    <div class="field">
+      <div class="head">
+        <div class="name">スマホ時間（1日）</div>
+        <div class="val"><span id="screenV"></span>時間</div>
+      </div>
+      <input id="screen" type="range" min="0" max="8" step="0.25" />
+      
+    </div>
+    
+
+    <div class="field">
+      <div class="head">
+        <div class="name">副業に回せる割合</div>
+        <div class="val"><span id="convertV"></span>%</div>
+      </div>
+      <input id="convert" type="range" min="0" max="80" step="5" />
+      <div class="small">※ 現実的に</div>
+    </div>
+    
+
+    <div class="field">
+      <div class="head">
+        <div class="name">副業の時給（目安）</div>
+        <div class="val"><span id="hourV"></span>円</div>
+      </div>
+      <input id="hour" type="range" min="500" max="5000" step="50" />
+      
+    </div>
+    
+
+    <div class="field">
+      <div class="head">
+        <div class="name">副業する日数（週）</div>
+        <div class="val"><span id="daysV"></span>日</div>
+      </div>
+      <input id="days" type="range" min="0" max="7" step="1" />
+      
+    </div>
+    
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const $=(id)=>document.getElementById(id);
+function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+function fmt(n){
+  if(Number.isNaN(n)) return "—";
+  const isInt = Math.abs(n - Math.round(n)) < 1e-9;
+  return (isInt ? Math.round(n) : Math.round(n*10)/10).toLocaleString("ja-JP");
+}
+function yen(n){ return Math.round(n).toLocaleString("ja-JP") + " 円"; }
+function manYen(n){ return Math.round(n/10000).toLocaleString("ja-JP") + " 万円"; }
+async function copyText(txt){
+  try{ await navigator.clipboard.writeText(txt); return true; }
+  catch(e){ alert("コピーできませんでした。\n\n"+txt); return false; }
+}
+function setPill(){
+  const now=new Date();
+  const pad=n=>String(n).padStart(2,"0");
+  $("todayPill").textContent = `${now.getFullYear()}/${pad(now.getMonth()+1)}/${pad(now.getDate())}`;
+}
+
+const state={screen:3, convert:30, hour:1500, days:5};
+function compute(){
+  const usable = state.screen * (state.convert/100);
+  const weeklyHours = usable * state.days;
+  const monthlyHours = weeklyHours * 4.345;
+  const monthlyIncome = monthlyHours * state.hour;
+  const yearly = monthlyIncome * 12;
+  return {usable, weeklyHours, monthlyHours, monthlyIncome, yearly};
+}
+function tips(){
+  const items=[
+    ["最初は“30分×週3”","習慣化が最優先。"],
+    ["置き換えの順番","SNS→学習→作業 の順で変える。"],
+    ["単価が上がる分野","仕入れ/編集/AI活用など。"],
+  ];
+  $("tips").innerHTML = items.map(x=>`<div class="tip"><div class="ttl">${x[0]}</div><div class="txt">${x[1]}</div></div>`).join("");
+}
+function update(){
+  ["screen","convert","hour","days"].forEach(k=>{ state[k]=Number($(k).value); $(k+"V").textContent=fmt(state[k]); });
+  const c=compute();
+  $("k1label").textContent="副業に回せる時間";
+  $("k2label").textContent="月の副業収入（目安）";
+  $("k1").textContent = fmt(c.monthlyHours)+" 時間/月";
+  $("k1sub").textContent = "1日あたり："+fmt(c.usable)+" 時間";
+  $("k2").textContent = manYen(c.monthlyIncome);
+  $("k2sub").textContent = "年換算："+manYen(c.yearly);
+  tips();
+}
+function reset(){
+  Object.assign(state,{screen:3, convert:30, hour:1500, days:5});
+  ["screen","convert","hour","days"].forEach(k=>$(k).value=state[k]);
+  update();
+}
+async function copyResult(){
+  const c=compute();
+  const txt=`【スマホ時間、もし副業に回したら？】
+月：${Math.round(c.monthlyHours).toLocaleString("ja-JP")}時間 → 約${Math.round(c.monthlyIncome/10000).toLocaleString("ja-JP")}万円
+年：約${Math.round(c.yearly/10000).toLocaleString("ja-JP")}万円
+設定：スマホ${state.screen}h/日／割合${state.convert}%／時給${state.hour}円／週${state.days}日`;
+  const ok=await copyText(txt);
+  if(ok){ $("copyBtn").textContent="コピーした！"; setTimeout(()=>$("copyBtn").textContent="結果をコピー",1200); }
+}
+function init(){
+  setPill();
+  ["screen","convert","hour","days"].forEach(k=>$(k).value=state[k]);
+  ["screen","convert","hour","days"].forEach(k=>{ $(k).addEventListener("input", update); $(k).addEventListener("change", update); });
+  $("resetBtn").addEventListener("click", reset);
+  $("copyBtn").addEventListener("click", copyResult);
+  update();
+}
+init();
+
+</script>
+
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js'); });
+}
+</script>
+
+</body>
+</html>
